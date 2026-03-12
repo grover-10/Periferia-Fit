@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Actividad de Hoy</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="activity-content" *ngIf="activity">
+
+  <p class="activity-date">📅 {{ activity.date }}</p>
+
+  <!-- Tiempo Total  -->
+  <div class="big-metric-card">
+    <p class="bm-label">⏱️ Tiempo Total de Actividad</p>
+    <div class="bm-value">
+      <span class="bm-main">{{ activity.totalTime.split(':')[0] }}</span>
+      <span class="bm-sep">:</span>
+      <span class="bm-main">{{ activity.totalTime.split(':')[1] }}</span>
+    </div>
+    <p class="bm-unit">minutos : segundos</p>
+  </div>
+
+  <!-- Metricas -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="mc-icon">📍</span>
+      <span class="mc-val blue">{{ activity.distance }}</span>
+      <span class="mc-lbl">km recorridos</span>
+    </div>
+    <div class="metric-card">
+      <span class="mc-icon">⚡</span>
+      <span class="mc-val pink">{{ activity.avgPace }}</span>
+      <span class="mc-lbl">Ritmo prom/km</span>
+    </div>
+    <div class="metric-card">
+      <span class="mc-icon">🔥</span>
+      <span class="mc-val purple">{{ activity.caloriesBurned }}</span>
+      <span class="mc-lbl">Kcal quemadas</span>
+    </div>
+    <div class="metric-card">
+      <span class="mc-icon">👟</span>
+      <span class="mc-val teal">{{ activity.steps | number }}</span>
+      <span class="mc-lbl">Pasos totales</span>
+    </div>
+  </div>
+
+  <!-- Frecuencia cardiaca -->
+  <div class="hr-card">
+    <p class="hr-title">❤️ Frecuencia Cardíaca</p>
+    <div class="hr-display">
+      <span class="hr-icon">❤️</span>
+      <div>
+        <div class="hr-val">{{ activity.heartRate }}</div>
+        <div class="hr-zone">bpm · {{ activity.heartRateZone }}</div>
+      </div>
+    </div>
+    <div class="hr-zones">
+      <div class="zone" style="flex:1; background:#63d3ff; opacity:0.5;"></div>
+      <div class="zone" style="flex:2; background:#be80ff; opacity:0.6;"></div>
+      <div class="zone" style="flex:3; background:#9061c2; opacity:0.8;"></div>
+      <div class="zone" style="flex:2; background:#ff548f; opacity:0.7;"></div>
+      <div class="zone" style="flex:0.5; background:#ff0048; opacity:0.4;"></div>
+    </div>
+    <div class="hr-zone-labels">
+      <span>REPOSO</span><span>GRASA</span><span>AERÓBICO</span><span>ANAERÓBICO</span><span>MÁX</span>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <h2 class="fp-section-title">🗓️ Historial <span>reciente</span></h2>
+  <div class="history-card">
+    <div *ngFor="let h of history; let last = last" class="history-item" [class.no-border]="last">
+      <div class="hi-info">
+        <span class="hi-name">{{ h.name }}</span>
+        <span class="hi-sub">{{ h.when }} · {{ h.duration }}</span>
+      </div>
+      <span class="hi-cal" [style.color]="h.color">{{ h.calories }} kcal</span>
+    </div>
+  </div>
+
+</ion-content>

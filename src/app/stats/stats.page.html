@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Estadísticas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="stats-content" *ngIf="stats">
+
+  <p class="stats-subtitle">Tu desempeño de esta semana</p>
+
+  <!-- Resumen -->
+  <div class="summary-row">
+    <div class="sum-card">
+      <span class="sum-icon">🏋️</span>
+      <span class="sum-val pink">{{ stats.totalExercises }}</span>
+      <span class="sum-lbl">Ejercicios</span>
+    </div>
+    <div class="sum-card">
+      <span class="sum-icon">⏱️</span>
+      <span class="sum-val blue">{{ formatHours(stats.totalWeeklyMinutes) }}</span>
+      <span class="sum-lbl">Esta semana</span>
+    </div>
+    <div class="sum-card">
+      <span class="sum-icon">🔥</span>
+      <span class="sum-val purple">{{ stats.avgCaloriesBurned }}</span>
+      <span class="sum-lbl">Prom. kcal</span>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="fp-card chart-card">
+    <h3 class="chart-title">Calorías Quemadas</h3>
+    <p class="chart-sub">Últimos 7 días</p>
+    <div class="chart-wrap">
+      <canvas #caloriesChart></canvas>
+    </div>
+  </div>
+
+  <!-- Distribución -->
+  <div class="fp-card chart-card">
+    <h3 class="chart-title">Minutos Activos</h3>
+    <p class="chart-sub">Por tipo de actividad esta semana</p>
+    <div class="chart-wrap">
+      <canvas #activityChart></canvas>
+    </div>
+  </div>
+
+  <!-- Progreso -->
+  <div class="fp-card goals-card">
+    <h2 class="fp-section-title" style="padding:0; margin-bottom:16px; font-size:16px;">🎯 Metas <span>semanales</span></h2>
+    <div *ngFor="let goal of stats.goals" class="goal-item">
+      <div class="goal-header">
+        <span class="goal-name">{{ goal.emoji }} {{ goal.label }} (objetivo: {{ goal.target }}{{ isKcal(goal.label) ? ' kcal' : ' sesiones' }})</span>
+        <span class="goal-val">{{ goal.current }}/{{ goal.target }}</span>
+      </div>
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width]="getPercent(goal.current, goal.target) + '%'"
+          [style.background]="goal.color">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logros -->
+  <h2 class="fp-section-title">🏆 Logros <span>desbloqueados</span></h2>
+  <div class="achievements-list">
+    <div *ngFor="let a of stats.achievements" class="achievement-item">
+      <div class="ach-badge" [style.background]="a.bgColor">{{ a.emoji }}</div>
+      <div class="ach-info">
+        <span class="ach-name">{{ a.name }}</span>
+        <span class="ach-desc">{{ a.description }}</span>
+      </div>
+      <span class="ach-pts">+{{ a.points }} pts</span>
+    </div>
+  </div>
+
+</ion-content>

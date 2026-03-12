@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>
+      <div class="brand-wrap">
+        <div class="brand-icon">💪</div>
+        <span class="brand-name">Periferia Fit</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+
+  <!-- Sección de bienvenida -->
+  <div class="welcome-section animate-in">
+    <p class="greeting">👋 Bienvenido de vuelta</p>
+    <h1 class="welcome-name">¡Hola, Atleta!</h1>
+    <p class="welcome-msg">Hoy es un gran día para superar tus límites.</p>
+  </div>
+
+  <!-- Visual card -->
+  <div class="hero-card animate-in">
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-val blue">5</span>
+        <span class="hero-lbl">Rutinas esta semana</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-val pink">2,840</span>
+        <span class="hero-lbl">Cal quemadas</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-val purple">4.2h</span>
+        <span class="hero-lbl">Tiempo activo</span>
+      </div>
+    </div>
+    <div class="hero-emoji">🏋️</div>
+  </div>
+
+  <!-- Accesos rápidos -->
+  <h2 class="fp-section-title">Acceso <span>rápido</span></h2>
+  <div class="quick-grid">
+    <div class="quick-card" (click)="goToRoutines()">
+      <span class="qc-icon">🗓️</span>
+      <span class="qc-title">Mis Rutinas</span>
+      <span class="qc-sub">4 disponibles</span>
+    </div>
+    <div class="quick-card" (click)="goToActivity()">
+      <span class="qc-icon">⚡</span>
+      <span class="qc-title">Actividad Hoy</span>
+      <span class="qc-sub">42 min activos</span>
+    </div>
+    <div class="quick-card" (click)="goToStats()">
+      <span class="qc-icon">📊</span>
+      <span class="qc-title">Estadísticas</span>
+      <span class="qc-sub">Ver progreso</span>
+    </div>
+    <div class="quick-card">
+      <span class="qc-icon">🎯</span>
+      <span class="qc-title">Meta Semanal</span>
+      <span class="qc-sub">75% completada</span>
+    </div>
+  </div>
+
+  <!-- Rutinas sugeridas -->
+  <h2 class="fp-section-title">Rutina <span>sugerida</span></h2>
+  <div class="suggested-card hiit-accent" (click)="goToRoutines()">
+    <div class="sc-top">
+      <span class="sc-emoji">⚡</span>
+      <span class="badge-hard">Difícil</span>
+    </div>
+    <h3 class="sc-name">Rutina HIIT</h3>
+    <p class="sc-type">Alta Intensidad por Intervalos</p>
+    <div class="sc-meta">
+      <span class="meta-item">⏱️ 30 min</span>
+      <span class="meta-item">🔥 420 kcal</span>
+      <span class="meta-item">💪 6 ejercicios</span>
+    </div>
+    <ion-icon name="chevron-forward" class="sc-chevron"></ion-icon>
+  </div>
+
+</ion-content>

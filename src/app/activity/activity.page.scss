@@ -1,0 +1,208 @@
+.activity-content {
+  --background: #0d0d1a;
+}
+
+.activity-date {
+  font-size: 12px;
+  color: var(--color4);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 12px 16px 0;
+  margin: 0;
+}
+
+// Metricas
+.big-metric-card {
+  margin: 14px 16px;
+  background: linear-gradient(135deg, rgba(2,119,158,0.18), rgba(99,211,255,0.08));
+  border: 1px solid rgba(99,211,255,0.2);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  .bm-label {
+    font-size: 11px;
+    color: var(--color4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 10px;
+  }
+
+  .bm-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 4px;
+
+    .bm-main {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: #f0f0ff;
+      line-height: 1;
+    }
+
+    .bm-sep {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #9999cc;
+    }
+  }
+
+  .bm-unit {
+    font-size: 12px;
+    color: #9999cc;
+    margin: 0;
+  }
+}
+
+// Metricas
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.metric-card {
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+
+  .mc-icon { font-size: 20px; margin-bottom: 8px; }
+
+  .mc-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 2px;
+
+    &.blue   { color: var(--color4); }
+    &.pink   { color: var(--color1); }
+    &.purple { color: var(--color3); }
+    &.teal   { color: var(--color2); }
+  }
+
+  .mc-lbl {
+    font-size: 10px;
+    color: #9999cc;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Frecuencia cardiaca
+.hr-card {
+  margin: 0 16px 16px;
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  padding: 18px;
+
+  .hr-title {
+    font-size: 12px;
+    color: #9999cc;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 14px;
+  }
+
+  .hr-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    .hr-icon {
+      font-size: 28px;
+      animation: heartbeat 1.2s ease infinite;
+    }
+
+    .hr-val {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--color1);
+      line-height: 1;
+    }
+
+    .hr-zone {
+      font-size: 12px;
+      color: #9999cc;
+    }
+  }
+
+  .hr-zones {
+    display: flex;
+    gap: 4px;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+
+    .zone {
+      border-radius: 4px;
+    }
+  }
+
+  .hr-zone-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 8px;
+    color: #9999cc;
+    font-weight: 700;
+  }
+}
+
+// Historial
+.history-card {
+  margin: 0 16px 32px;
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(190, 128, 255, 0.1);
+
+  &.no-border { border-bottom: none; }
+
+  .hi-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .hi-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f0f0ff;
+    }
+
+    .hi-sub {
+      font-size: 11px;
+      color: #9999cc;
+    }
+  }
+
+  .hi-cal {
+    font-size: 13px;
+    font-weight: 700;
+  }
+}

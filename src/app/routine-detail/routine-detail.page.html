@@ -1,0 +1,70 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/routines" text="Rutinas" color="tertiary"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-content" *ngIf="routine">
+
+  <!-- Hero Section -->
+  <div class="detail-hero" [ngClass]="getAccentClass(routine.id)">
+    <span class="detail-emoji">{{ routine.emoji }}</span>
+    <h1 class="detail-name">{{ routine.name }}</h1>
+    <div class="detail-type-badge">
+      <span>{{ routine.typeIcon }}</span>
+      <span>{{ routine.type }}</span>
+    </div>
+    <p class="detail-desc">{{ routine.description }}</p>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-icon">⏱️</span>
+      <span class="stat-val">{{ routine.duration }}</span>
+      <span class="stat-lbl">Duración</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🔥</span>
+      <span class="stat-val">{{ routine.calories }}</span>
+      <span class="stat-lbl">Calorías</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">📶</span>
+      <span class="stat-val">{{ routine.intensity }}</span>
+      <span class="stat-lbl">Intensidad</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">⭐</span>
+      <span [ngClass]="getDiffClass(routine.difficulty)" class="stat-badge">{{ routine.difficulty }}</span>
+      <span class="stat-lbl">Dificultad</span>
+    </div>
+  </div>
+
+  <!-- Lista de ejercicios -->
+  <h2 class="fp-section-title">Ejercicios <span>incluidos</span></h2>
+  <div class="exercises-list">
+    <div
+      *ngFor="let ex of routine.exercises; let i = index"
+      class="exercise-item"
+      [style.animation-delay]="(i * 0.06) + 's'">
+      <div class="ex-num">{{ i + 1 }}</div>
+      <div class="ex-info">
+        <span class="ex-name">{{ ex.name }}</span>
+        <span class="ex-detail">{{ ex.detail }}</span>
+      </div>
+      <span class="ex-emoji">{{ ex.emoji }}</span>
+    </div>
+  </div>
+
+  <!-- Botón de inicio -->
+  <div class="start-wrap">
+    <ion-button expand="block" class="start-btn" (click)="startRoutine()">
+      <ion-icon name="play" slot="start"></ion-icon>
+      Iniciar Rutina Ahora
+    </ion-button>
+  </div>
+
+</ion-content>

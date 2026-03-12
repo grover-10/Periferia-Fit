@@ -1,0 +1,108 @@
+// Periferia Fit Colores
+:root {
+  --color1: #ff548f;
+  --color2: #9061c2;
+  --color3: #be80ff;
+  --color4: #63d3ff;
+  --color5: #02779e;
+
+  --ion-color-primary: #ff548f;
+  --ion-color-primary-rgb: 255, 84, 143;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e04a7e;
+  --ion-color-primary-tint: #ff659b;
+
+  --ion-color-secondary: #9061c2;
+  --ion-color-secondary-rgb: 144, 97, 194;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #7e55ab;
+  --ion-color-secondary-tint: #9b71c8;
+
+  --ion-color-tertiary: #be80ff;
+  --ion-color-tertiary-rgb: 190, 128, 255;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #a770e0;
+  --ion-color-tertiary-tint: #c58dff;
+
+  --ion-color-success: #63d3ff;
+  --ion-color-success-rgb: 99, 211, 255;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-contrast-rgb: 0, 0, 0;
+  --ion-color-success-shade: #57bae0;
+  --ion-color-success-tint: #73d7ff;
+
+  --ion-color-warning: #ffd534;
+  --ion-color-warning-rgb: 255, 213, 52;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0bb2e;
+  --ion-color-warning-tint: #ffd948;
+
+  --ion-color-danger: #ff548f;
+  --ion-color-danger-rgb: 255, 84, 143;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e04a7e;
+  --ion-color-danger-tint: #ff659b;
+
+  --ion-color-dark: #0d0d1a;
+  --ion-color-dark-rgb: 13, 13, 26;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #0b0b17;
+  --ion-color-dark-tint: #252531;
+
+  --ion-color-medium: #9999cc;
+  --ion-color-medium-rgb: 153, 153, 204;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #8787b3;
+  --ion-color-medium-tint: #a3a3d1;
+
+  --ion-color-light: #f0f0ff;
+  --ion-color-light-rgb: 240, 240, 255;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d3d3e0;
+  --ion-color-light-tint: #f2f2ff;
+}
+
+// Dark mode (always on for Periferia Fit)
+body {
+  --ion-background-color: #0d0d1a;
+  --ion-background-color-rgb: 13, 13, 26;
+
+  --ion-text-color: #f0f0ff;
+  --ion-text-color-rgb: 240, 240, 255;
+
+  --ion-border-color: rgba(190, 128, 255, 0.15);
+
+  --ion-color-step-50:  #151525;
+  --ion-color-step-100: #1a1a35;
+  --ion-color-step-150: #1f1f42;
+  --ion-color-step-200: #24244e;
+  --ion-color-step-250: #2a2a5b;
+  --ion-color-step-300: #2f2f67;
+  --ion-color-step-350: #353574;
+  --ion-color-step-400: #3a3a80;
+  --ion-color-step-450: #40408d;
+  --ion-color-step-500: #454599;
+  --ion-color-step-550: #4a4aa5;
+  --ion-color-step-600: #5050b2;
+  --ion-color-step-650: #5555be;
+  --ion-color-step-700: #5b5bcb;
+  --ion-color-step-750: #6060d7;
+  --ion-color-step-800: #6666e4;
+  --ion-color-step-850: #6b6bf0;
+  --ion-color-step-900: #8080f5;
+  --ion-color-step-950: #9595f8;
+
+  --ion-item-background: #13132a;
+  --ion-card-background: #13132a;
+  --ion-toolbar-background: #0d0d1a;
+  --ion-tab-bar-background: #13132a;
+  --ion-tab-bar-border-color: rgba(190, 128, 255, 0.15);
+}

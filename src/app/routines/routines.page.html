@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Mis Rutinas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search-outline" color="light"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="routines-content">
+  <p class="subtitle">Selecciona y comienza tu entrenamiento</p>
+
+  <!-- Filtros -->
+  <div class="filter-row">
+    <div
+      *ngFor="let f of filters"
+      class="pill"
+      [class.active]="activeFilter === f"
+      (click)="setFilter(f)">
+      {{ f }}
+    </div>
+  </div>
+
+  <!-- Lista de rutinas -->
+  <div class="routine-list">
+    <div
+      *ngFor="let routine of filteredRoutines; let i = index"
+      class="routine-card"
+      [ngClass]="getAccentClass(routine.id)"
+      [style.animation-delay]="(i * 0.07) + 's'"
+      (click)="openDetail(routine.id)">
+
+      <!-- Componentes en CSS -->
+      <div class="card-inner">
+        <div class="card-top">
+          <span class="card-emoji">{{ routine.emoji }}</span>
+          <span [ngClass]="getDiffClass(routine.difficulty)">{{ routine.difficulty }}</span>
+        </div>
+
+        <h3 class="card-name">{{ routine.name }}</h3>
+        <p class="card-type">{{ routine.type }}</p>
+
+        <div class="card-meta">
+          <span class="meta-chip">⏱️ {{ routine.duration }}</span>
+          <span class="meta-chip">🔥 {{ routine.calories }}</span>
+          <span class="meta-chip">💪 {{ routine.exercises.length }} ejercicios</span>
+        </div>
+      </div>
+
+      <ion-icon name="chevron-forward" class="card-chevron"></ion-icon>
+    </div>
+  </div>
+</ion-content>

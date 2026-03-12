@@ -1,0 +1,228 @@
+// ─── Home Page ────────────────────────────────────────────────────────────────
+
+ion-toolbar {
+  --background: #0d0d1a;
+  padding-top: 4px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--color1), var(--color2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(255, 84, 143, 0.35);
+  }
+
+  .brand-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--color1), var(--color3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+  }
+}
+
+.home-content {
+  --background: #0d0d1a;
+}
+
+// Sección bienvenida
+.welcome-section {
+  padding: 20px 20px 0;
+
+  .greeting {
+    font-size: 12px;
+    color: #9999cc;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 4px;
+  }
+
+  .welcome-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin: 0 0 6px;
+  }
+
+  .welcome-msg {
+    font-size: 13px;
+    color: #9999cc;
+    margin: 0;
+  }
+}
+
+// Cards
+.hero-card {
+  margin: 16px;
+  background: linear-gradient(135deg, rgba(255,84,143,0.08), rgba(144,97,194,0.08), rgba(99,211,255,0.08));
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .hero-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+
+    .hero-val {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+
+      &.blue { color: var(--color4); }
+      &.pink { color: var(--color1); }
+      &.purple { color: var(--color3); }
+    }
+
+    .hero-lbl {
+      font-size: 10px;
+      color: #9999cc;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+  }
+
+  .hero-emoji {
+    font-size: 72px;
+    animation: pulse-anim 2s ease-in-out infinite;
+  }
+}
+
+// Acceso rápido
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.quick-card {
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  .qc-icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .qc-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin-bottom: 2px;
+  }
+
+  .qc-sub {
+    font-size: 11px;
+    color: #9999cc;
+  }
+}
+
+// Sugerencias
+.suggested-card {
+  margin: 0 16px 24px;
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  padding: 18px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.hiit-accent::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--color4);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .sc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    .sc-emoji { font-size: 36px; }
+  }
+
+  .sc-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin: 0 0 4px;
+  }
+
+  .sc-type {
+    font-size: 12px;
+    color: #9999cc;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .sc-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-size: 12px;
+    color: #9999cc;
+    font-weight: 600;
+  }
+
+  .sc-chevron {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9999cc;
+    font-size: 18px;
+  }
+}

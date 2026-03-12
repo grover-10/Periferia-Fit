@@ -1,0 +1,176 @@
+// Ionic CSS Variables
+@import "~@ionic/angular/css/core.css";
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import "~@ionic/angular/css/display.css";
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+// Periferia Fit Global Styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0d0d1a;
+}
+
+// Typography helpers
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+// Gradient text helpers
+.grad-pink {
+  background: linear-gradient(135deg, var(--color1), var(--color2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-blue {
+  background: linear-gradient(135deg, var(--color4), var(--color5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-purple {
+  background: linear-gradient(135deg, var(--color2), var(--color3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Ionic toolbar customization
+ion-toolbar {
+  --background: #0d0d1a;
+  --border-color: rgba(190, 128, 255, 0.15);
+
+  ion-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #f0f0ff;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Tab bar
+ion-tab-bar {
+  --background: #13132a;
+  border-top: 1px solid rgba(190, 128, 255, 0.15);
+  height: 70px;
+  padding-bottom: 4px;
+}
+
+ion-tab-button {
+  --color: #9999cc;
+  --color-selected: var(--color1);
+  --ripple-color: rgba(255, 84, 143, 0.2);
+  font-family: 'Nunito', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  ion-icon {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  &.tab-selected {
+    background: rgba(255, 84, 143, 0.08);
+    border-radius: 12px;
+    margin: 6px 4px;
+  }
+}
+
+// Shared card styles
+.fp-card {
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  margin: 0 16px 14px;
+  padding: 18px;
+}
+
+// Shared section title
+.fp-section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f0f0ff;
+  letter-spacing: 0.5px;
+  margin: 16px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  span {
+    color: var(--color1);
+  }
+}
+
+// Difficulty badges
+.badge-easy {
+  background: rgba(99, 211, 255, 0.15);
+  color: #63d3ff;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-medium {
+  background: rgba(190, 128, 255, 0.15);
+  color: #be80ff;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-hard {
+  background: rgba(255, 84, 143, 0.15);
+  color: #ff548f;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// Shimmer animation
+@keyframes shimmer {
+  to { left: 100%; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes pulse-anim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.35s ease forwards;
+}

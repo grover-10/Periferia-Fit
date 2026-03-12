@@ -1,0 +1,128 @@
+.routines-content {
+  --background: #0d0d1a;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #9999cc;
+  padding: 4px 16px 0;
+  margin: 0;
+}
+
+// Filtros
+.filter-row {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(190, 128, 255, 0.2);
+  color: #9999cc;
+  cursor: pointer;
+  white-space: nowrap;
+  background: #13132a;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: linear-gradient(135deg, var(--color1), var(--color2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255, 84, 143, 0.3);
+  }
+}
+
+// Lista de rutinas
+.routine-list {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.routine-card {
+  background: #13132a;
+  border: 1px solid rgba(190, 128, 255, 0.15);
+  border-radius: 20px;
+  padding: 18px 18px 18px 22px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  animation: fadeInUp 0.35s ease both;
+  transition: transform 0.15s ease;
+
+  &:active { transform: scale(0.98); }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  &.accent-cardio::before  { background: var(--color1); }
+  &.accent-strength::before{ background: var(--color2); }
+  &.accent-hiit::before    { background: var(--color4); }
+  &.accent-yoga::before    { background: var(--color3); }
+}
+
+.card-inner {
+  padding-right: 24px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .card-emoji { font-size: 36px; line-height: 1; }
+}
+
+.card-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f0ff;
+  margin: 0 0 4px;
+}
+
+.card-type {
+  font-size: 12px;
+  color: #9999cc;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .meta-chip {
+    font-size: 11px;
+    color: #9999cc;
+    font-weight: 600;
+    background: rgba(255,255,255,0.04);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+}
+
+.card-chevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9999cc;
+  font-size: 18px;
+}
